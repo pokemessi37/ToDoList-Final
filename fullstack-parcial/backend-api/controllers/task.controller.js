@@ -2,114 +2,114 @@ import { tasks, incrementTaskId } from '../models/data.js';
 
 export const getTasks = (req, res) => {
 try {
-    const { userId } = req.params;
+const { userId } = req.params;
 
-    if (!userId) {
+if (!userId) {
     return res.status(400).json({ 
-        error: 'userId es requerido' 
+    error: 'userId es requerido' 
     });
-    }
+}
 
-    // Filtrar tareas del usuario
-    const userTasks = tasks.filter(task => task.userId === parseInt(userId));
-    
-    res.json(userTasks);
+// Filtrar tareas del usuario
+const userTasks = tasks.filter(task => task.userId === parseInt(userId));
+
+res.json(userTasks);
 } catch (error) {
-    console.error('Error en getTasks:', error);
-    res.status(500).json({ error: 'Error al obtener tareas' });
+console.error('Error en getTasks:', error);
+res.status(500).json({ error: 'Error al obtener tareas' });
 }
 };
 
 export const getAllTasks = (req, res) => {
 try {
-    // Devolver las tareas
-    res.json(tasks);
+// Devolver todas las tareas (para usuarios tipo 'usuario')
+res.json(tasks);
 } catch (error) {
-    console.error('Error en getAllTasks:', error);
-    res.status(500).json({ error: 'Error al obtener tareas' });
+console.error('Error en getAllTasks:', error);
+res.status(500).json({ error: 'Error al obtener tareas' });
 }
 };
 
 export const createTask = (req, res) => {
 try {
-    const { title, userId } = req.body;
+const { title, userId } = req.body;
 
-    if (!title || !userId) {
+if (!title || !userId) {
     return res.status(400).json({ 
-        error: 'title y userId son requeridos' 
+    error: 'title y userId son requeridos' 
     });
-    }
+}
 
-    const newTask = {
+const newTask = {
     id: incrementTaskId(),
     title,
     completed: false,
     userId: parseInt(userId)
-    };
+};
 
-    tasks.push(newTask);
-    
-    res.status(201).json({ 
+tasks.push(newTask);
+
+res.status(201).json({ 
     message: 'Tarea creada exitosamente',
     task: newTask 
-    });
+});
 } catch (error) {
-    console.error('Error en createTask:', error);
-    res.status(500).json({ error: 'Error al crear tarea' });
+console.error('Error en createTask:', error);
+res.status(500).json({ error: 'Error al crear tarea' });
 }
 };
 
 export const updateTask = (req, res) => {
 try {
-    const { taskId } = req.params;
-    const { title, completed } = req.body;
+const { taskId } = req.params;
+const { title, completed } = req.body;
 
-    const taskIndex = tasks.findIndex(t => t.id === parseInt(taskId));
-    
-    if (taskIndex === -1) {
+const taskIndex = tasks.findIndex(t => t.id === parseInt(taskId));
+
+if (taskIndex === -1) {
     return res.status(404).json({ 
-        error: 'Tarea no encontrada' 
+    error: 'Tarea no encontrada' 
     });
-    }
+}
 
-    // Actualizar solo los campos proporcionados
-    if (title !== undefined) {
+// Actualizar solo los campos proporcionados
+if (title !== undefined) {
     tasks[taskIndex].title = title;
-    }
-    if (completed !== undefined) {
+}
+if (completed !== undefined) {
     tasks[taskIndex].completed = completed;
-    }
+}
 
-    res.json({ 
+res.json({ 
     message: 'Tarea actualizada exitosamente',
     task: tasks[taskIndex] 
-    });
+});
 } catch (error) {
-    console.error('Error en updateTask:', error);
-    res.status(500).json({ error: 'Error al actualizar tarea' });
+console.error('Error en updateTask:', error);
+res.status(500).json({ error: 'Error al actualizar tarea' });
 }
 };
 
 export const deleteTask = (req, res) => {
 try {
-    const { taskId } = req.params;
+const { taskId } = req.params;
 
-    const taskIndex = tasks.findIndex(t => t.id === parseInt(taskId));
-    
-    if (taskIndex === -1) {
+const taskIndex = tasks.findIndex(t => t.id === parseInt(taskId));
+
+if (taskIndex === -1) {
     return res.status(404).json({ 
-        error: 'Tarea no encontrada' 
+    error: 'Tarea no encontrada' 
     });
-    }
+}
 
-    const deletedTask = tasks.splice(taskIndex, 1)[0];
+const deletedTask = tasks.splice(taskIndex, 1)[0];
 
-    res.json({ 
+res.json({ 
     message: 'Tarea eliminada exitosamente',
     task: deletedTask 
-    });
+});
 } catch (error) {
-    console.error('Error en deleteTask:', error);
-    res.status(500).json({ error: 'Error al eliminar tarea' });
+console.error('Error en deleteTask:', error);
+res.status(500).json({ error: 'Error al eliminar tarea' });
 }
 };

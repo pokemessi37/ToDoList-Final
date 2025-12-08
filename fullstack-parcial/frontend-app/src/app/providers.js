@@ -1,11 +1,13 @@
-    'use client';
+'use client';
 
-    import { AuthProvider } from '../context/AuthContext';
+import { AuthProvider } from '../context/AuthContext';
+import { Toaster } from 'react-hot-toast';
 
-    export function Providers({ children }) {
-    return (
-        <AuthProvider>
-        {children}
-        </AuthProvider>
-    );
-    }
+export function Providers({ children }) {
+return (
+<AuthProvider>
+    <Toaster position="top-right" />
+    {children}
+</AuthProvider>
+);
+}
